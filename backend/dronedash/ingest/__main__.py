@@ -21,6 +21,7 @@ class Step:
     name: str
     run: Callable[[], None]
     missing: Callable[[], bool]
+    requires: tuple[str, ...] = ()
 
 
 def _empty(*tables: str) -> Callable[[], bool]:
@@ -57,8 +58,8 @@ BOOTSTRAP = [
     Step("Геозони (WFS ГД ГВА)", geozones.load_geozones, _geozones_need_reload),
     Step("Аптеки и ресторанти (OSM)", osm.load_pois, _empty("pharmacies", "restaurants")),
     Step("Сгради (OSM)", osm.load_buildings, _empty("buildings")),
-    Step("Население (Евростат)", population.load_population, _empty("demand_cells")),
-    Step("Пътна мрежа (OSMnx)", roads.load_roads, _empty("road_edges")),
+    Step("Население (Евростат)", population.load_population, _empty("demand_cells"), requires=("boundary", "buildings")),
+    Step("Пътна мрежа (OSMnx)", roads.load_roads, _empty("road_edges"), requires=("boundary",)),
     Step("Исторически данни 2025 (Open-Meteo)", weather.load_history, _history_missing),
     Step("Базов сценарий", ensure_baseline, lambda: True),
 ]
@@ -68,6 +69,11 @@ def bootstrap() -> list[str]:
     failed = []
     for step in BOOTSTRAP:
         if not step.missing():
+            continue
+        if step.requires and _empty(*step.requires)():
+            # Running without its inputs would store degraded data that later retries never replace.
+            log.warning("Bootstrap: %s postponed until %s are loaded", step.name, ", ".join(step.requires))
+            failed.append(step.name)
             continue
         log.info("Bootstrap: %s", step.name)
         try:
