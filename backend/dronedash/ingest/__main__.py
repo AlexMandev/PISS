@@ -23,8 +23,10 @@ class Step:
     missing: Callable[[], bool]
 
 
-def _empty(table: str) -> Callable[[], bool]:
-    return lambda: db.fetch_one(f"SELECT EXISTS (SELECT 1 FROM {table}) AS present")["present"] is False
+def _empty(*tables: str) -> Callable[[], bool]:
+    return lambda: any(
+        db.fetch_one(f"SELECT EXISTS (SELECT 1 FROM {table}) AS present")["present"] is False for table in tables
+    )
 
 
 def _geozones_need_reload() -> bool:
@@ -53,7 +55,7 @@ BOOTSTRAP = [
     Step("Текущи метеорологични условия (Open-Meteo)", weather.refresh_current, _weather_stale),
     Step("Граници на София и районите (OSM)", osm.load_boundaries, _empty("districts")),
     Step("Геозони (WFS ГД ГВА)", geozones.load_geozones, _geozones_need_reload),
-    Step("Аптеки и ресторанти (OSM)", osm.load_pois, _empty("restaurants")),
+    Step("Аптеки и ресторанти (OSM)", osm.load_pois, _empty("pharmacies", "restaurants")),
     Step("Сгради (OSM)", osm.load_buildings, _empty("buildings")),
     Step("Население (Евростат)", population.load_population, _empty("demand_cells")),
     Step("Пътна мрежа (OSMnx)", roads.load_roads, _empty("road_edges")),

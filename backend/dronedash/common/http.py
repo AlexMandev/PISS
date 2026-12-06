@@ -38,8 +38,9 @@ def get_json(url: str, params: dict | None = None, attempts: int = 4, timeout: f
 def overpass(query: str, rounds: int = 4, timeout: float = 600.0) -> dict:
     """Runs an Overpass QL query, rotating mirrors.
 
-    Public mirrors often answer HTTP 200 with an HTML error page or a JSON "remark"
-    about a runtime error, so only a JSON body without such a remark counts as success.
+    Public mirrors often answer HTTP 200 with an HTML error page, a JSON "remark"
+    about a runtime error, or an empty element list. Every query we send expects data,
+    so only a non-empty JSON body without such a remark counts as success.
     """
     last = "no mirror tried"
     with client(timeout) as http:
@@ -63,9 +64,12 @@ def overpass(query: str, rounds: int = 4, timeout: float = 600.0) -> dict:
                     except ValueError:
                         last = f"{url} {method}: invalid JSON"
                         continue
-                    remark = data.get("remark", "")
-                    if "error" in remark.lower():
+                    remark = data.get("remark", "").lower()
+                    if "error" in remark or "runtime" in remark:
                         last = f"{url} {method}: {remark[:200]}"
+                        continue
+                    if not data.get("elements"):
+                        last = f"{url} {method}: empty result"
                         continue
                     return data
             log.warning("Overpass round %d failed: %s", round_no + 1, last)

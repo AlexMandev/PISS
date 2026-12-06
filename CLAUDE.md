@@ -86,6 +86,39 @@ These rules carry over from UPR (`~/FMI/UPR/AGENTS.md`):
 - `reference/`: course material (below).
 - `build.py`: Markdown → PDF (see Process).
 - `AGENTS.md` is a symlink to this file, for agents that read `AGENTS.md`.
+- `docker-compose.yml`, `backend/`, `frontend/`, `services/`: the implementation (D4.1, see below). How to run it is in `README.md`.
+
+## Implementation (D4.1)
+
+Built on branch `implementation` (06.12.2026) to follow HW2: same 5 layers, services and OGC standards. Code and UI text are in Bulgarian where users see them; identifiers and comments are in English.
+
+- **Code map** (Python paths are under `backend/dronedash/`):
+  - `common/`: config and constants (`config.py`), DB access, schema (`schema.sql`), CRS helpers, FROST client.
+  - `ingest/`: one module per source plus data-quality checks and the scheduler (`__main__.py`).
+  - `network/seed.py`: baseline network (weighted k-median hubs, greedy lockers) and the example scenarios.
+  - `sim/`: `model.py` (SimPy day model), `routing.py` (geozone avoidance), `car.py` (courier on the OSM road graph), `demand.py`, `kpi.py` (К1–К6), `runner.py`, `live.py` (real-time twin), `service.py`.
+  - `scenarios/`: the FastAPI scenario service. `recommendations.py` holds the rules: R1 stop flights, R2 add drone, R3 add locker, R4 wind limit. `optimizer.py` is the greedy locker placement.
+  - `frontend/src/`: `api/` (types and REST client), `pages/` (one folder per page), `map/`, `lib/` (formatting, labels).
+- **Commands:**
+  - `cd backend && .venv/bin/python -m pytest` (no DB needed) and `uvx ruff check .`
+  - `cd frontend && npm run build && npm run lint`
+  - Full stack: `docker compose up -d --build`
+- After changing anything that affects simulation results, bump `MODEL_VERSION` in `sim/runner.py`. Stored results are then re-run on the next sim start.
+- **Calibration** (needed in D4.2; these are our assumptions, not sourced facts):
+  - Demand is 400 orders/day normal, 500 peak, 200 night, sized to the 15-drone fleet.
+  - Car courier = 8 min approach + 3 min pickup + drive on OSM roads × congestion (1.5 peak, 1.25 day, 1.0 night) + 4 min handover.
+  - Drone: 15 m/s, 20 km range with 20% reserve, 40 min full charge.
+  - Weather limit applies to gusts, not mean wind (Sofia's mean wind is rarely high).
+  - Restaurants are picked within 4 km of the customer.
+- **Baseline results** (model v3):
+  - К1: drone 16.3 vs car 20.1 min = 18.8% faster. This is below the HW1 target of ≥30%; the structural maximum is ~31%. Present it as a finding.
+  - К2 70.1%; К3 94.9%; К4 6.5% (recommended limit 9.5 m/s); К5 3.4 min per delivery; К6 96% of car-km, 134 kg CO<sub>2</sub>.
+  - At peak demand К1 is −29%. With 4 drones per hub it is +26.9%.
+- **Known limitations:**
+  - К2 uses whole-day average hub waits, so it collapses at peak demand.
+  - On the windy day К2 rises slightly because waits drop when few flights happen.
+  - FROST writes are unauthenticated.
+  - The demo of R1 on a calm day needs the live gust limit lowered below the forecast.
 
 ## Reference files in this repo
 
