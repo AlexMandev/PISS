@@ -328,8 +328,9 @@ class DayModel:
             for district in self.world.cells_district[nearest]:
                 self.residential_by_district[int(district)] += seconds
         x0, y0 = self.world.bounds[0], self.world.bounds[1]
-        cells_i = ((samples[:, 0] - x0) // OVERFLIGHT_CELL_M).astype(int)
-        cells_j = ((samples[:, 1] - y0) // OVERFLIGHT_CELL_M).astype(int)
+        residential = samples[hits]
+        cells_i = ((residential[:, 0] - x0) // OVERFLIGHT_CELL_M).astype(int)
+        cells_j = ((residential[:, 1] - y0) // OVERFLIGHT_CELL_M).astype(int)
         for i, j in zip(cells_i, cells_j):
             self.overflight[(int(i), int(j))] += seconds
 

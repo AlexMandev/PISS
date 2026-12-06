@@ -17,7 +17,7 @@ from .world import World, get_world
 
 log = logging.getLogger(__name__)
 FLIGHT_SAMPLE = 300
-MODEL_VERSION = "3"
+MODEL_VERSION = "4"
 
 
 def result_version(world: World) -> str:

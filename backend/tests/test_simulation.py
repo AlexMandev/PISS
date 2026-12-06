@@ -68,3 +68,10 @@ def test_kpis_match_their_definitions(world, network):
     assert kpis["k6"]["car_km_saved"] == pytest.approx(5.0 * len(delivered), abs=0.05)
     assert kpis["k6"]["co2_kg_saved"] == pytest.approx(5.0 * len(delivered) * CAR.co2_g_per_km / 1000, abs=0.05)
     assert 0 < kpis["k2"]["covered_pct"] <= 100
+
+
+def test_noise_map_counts_only_flight_time_over_residential_buildings(world, network):
+    result = _day(network, generate_orders(world, "normal", 42))
+
+    assert result.overflight
+    assert sum(result.overflight.values()) == pytest.approx(result.residential_s)
