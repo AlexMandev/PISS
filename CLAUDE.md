@@ -50,11 +50,11 @@ The team is the same as in UPR. Put names and faculty numbers at the top of ever
 - Денис Каим – 3MI0600294
 - Кристиян Димов – 5MI0600358
 
-One component per person (assignment of people **not decided yet**; use placeholders):
-- (a) data ingestion, PostGIS and OGC services;
-- (b) simulation engine and KPI calculation;
-- (c) what-if API and recommendations;
-- (d) frontend: map, dashboard, scenario comparison.
+One component per person, as submitted in HW2 (final):
+- (a) data ingestion, PostGIS and OGC services: **Петър Добрев**;
+- (b) simulation engine and KPI calculation: **Александър Мандев**;
+- (c) what-if API and recommendations: **Денис Каим**;
+- (d) frontend (map, dashboard, scenario comparison): **Кристиян Димов**.
 
 Every member must present their own part and understand the whole architecture.
 
@@ -104,14 +104,14 @@ All in `reference/`. Each PDF has a Markdown version next to it; read the `.md`,
   - Flights are stopped citywide ("when"), not per district.
   - Hub and locker positions are hypothetical, not real data. Wording: „Без подходящ инструмент…“, not „Днес…“, because DroneDash isn't a real operator.
   - Terminology: „хъб“ (not база), „геозони“ (not забранени зони), „метеорологични условия“ (not „време“, which is ambiguous).
-- HW1 is final (the user is submitting it). Don't change its content.
-- HW2 = D3, "План за реализация" (architecture, technologies, implementation plan). Written in `HW2_….md` with the diagram in `figures/architecture.svg`. 4 pages; date on it is 16.12.2026. It contains only HW2 content and refers to HW1 numbering.
+- HW1 is final and submitted. Don't change its content.
+- HW2 = D3, "План за реализация" (architecture, technologies, implementation plan). Final and submitted for review; don't change its content. Written in `HW2_….md` with the diagram in `figures/architecture.svg`. 4 pages; date on it is 16.12.2026. It contains only HW2 content and refers to HW1 numbering.
   - Architecture: 5 layers. Ingestion (APScheduler) → PostGIS + FROST → simulator (SimPy), scenario service (FastAPI) and pygeoapi → React/MapLibre UI. OGC: WFS as a client, OGC API – Features, SensorThings.
   - Plan: 5 stages with milestones М1–М5 (17–27.12, 28.12–06.01, 07–12.01, 13–18.01, 19–24.01).
   - Reviewed by an agent and fixed (06.12.2026). The simulator computes К1–К6 and the car times; the scenario service compares and recommends. Historical Open-Meteo data for 2025 is loaded once and stored in FROST. Data is stored in EPSG:4326; distances are computed in UTM 34N (EPSG:32634).
   - Demo use cases: (1) wind forecast above the limit → recommendation to stop flights; (2) a locker the system proposes → К2 rises against the baseline.
   - Each person documents their component at the end of the stage in which they finish it.
-  - Owners (in team-list order, **assumed, not confirmed by the user**): Петър = data and OGC, Александър = simulation and KPIs, Денис = scenarios and recommendations, Кристиян = frontend. They are written in §3.1 and per stage in Таблица 3.
+  - Owners (see Team and work split): Петър = data and OGC, Александър = simulation and KPIs, Денис = scenarios and recommendations, Кристиян = frontend. Written in §3.1 and per stage in Таблица 3.
 - Each homework is submitted as a separate PDF. The final documentation (D4.2) merges everything later.
 
 ## Process
@@ -119,6 +119,6 @@ All in `reference/`. Each PDF has a Markdown version next to it; read the `.md`,
 - Setup once: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Needs Google Chrome or Chromium (found automatically on macOS/Linux; otherwise set `CHROME=/path/to/chrome`) and Poppler for `pdffonts`/`pdftoppm` (`brew install poppler`).
 - Build: `.venv/bin/python build.py HW1` → `HW1_<fns>.pdf` (Markdown → HTML in `build/` → headless Chrome, Times New Roman, 11pt, 1.8–2 cm margins). Check `pdffonts` (no NotoSans fallback: use `CO<sub>2</sub>`, not `CO₂`) and render pages with `pdftoppm` to inspect them. Don't commit a rebuilt PDF unless its Markdown changed.
 
-- Missing info (assignment details, who owns which component): ask the user instead of guessing. List any assumptions in the final summary.
+- Missing info (e.g. assignment details): ask the user instead of guessing. List any assumptions in the final summary.
 - Keep a backup before rewriting a deliverable, in `backup/` (git-ignored).
 - Python-Markdown quirks (from UPR): use `<div markdown="1">` instead of pandoc `:::`, `<br>` instead of a trailing `\`, and `[url](url)` for URLs ending in `/`.
