@@ -111,10 +111,11 @@ Built on branch `implementation` (06.12.2026) to follow HW2: same 5 layers, serv
   - Drone: 15 m/s, 20 km range with 20% reserve, 40 min full charge.
   - Weather limit applies to gusts, not mean wind (Sofia's mean wind is rarely high).
   - Restaurants are picked within 4 km of the customer.
-- **Baseline results** (model v3):
-  - К1: drone 16.3 vs car 20.1 min = 18.8% faster. This is below the HW1 target of ≥30%; the structural maximum is ~31%. Present it as a finding.
-  - К2 70.1%; К3 94.9%; К4 6.5% (recommended limit 9.5 m/s); К5 3.4 min per delivery; К6 96% of car-km, 134 kg CO<sub>2</sub>.
-  - At peak demand К1 is −29%. With 4 drones per hub it is +26.9%.
+- **Baseline results** (model v3, OSM snapshot of 06.12.2026, WFS geozones of the same day; runs are deterministic):
+  - К1: drone 16.3 vs car 20.2 min = 19.5% faster. This is below the HW1 target of ≥30%. With 4 drones per hub it reaches 30.1%; with no waiting at hubs the maximum is ~38%. Present it as a finding.
+  - К2 70.1%; К3 91.6% (23 orders rejected because of geozones); К4 6.5% (recommended limit 9.5 m/s); К5 3.4 min per delivery; К6 92% of car-km (709 km), 131 kg CO<sub>2</sub>.
+  - At peak demand К1 is −16%. With 4 drones per hub it is +26.5%. On the windy day (10.04.2025) К3 is 29.1%.
+  - Changes to the geozones (live WFS) shift К3 and К1.
 - **Known limitations:**
   - К2 uses whole-day average hub waits, so it collapses at peak demand.
   - On the windy day К2 rises slightly because waits drop when few flights happen.

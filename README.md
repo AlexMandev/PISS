@@ -29,7 +29,7 @@ docker compose up -d --build
 docker compose logs -f ingest   # first start: downloads and loads all data
 ```
 
-The first start takes about MINUTES minutes. The OSM data (boundaries, pharmacies, restaurants, buildings, road graph) comes from a snapshot committed in `backend/dronedash/ingest/osm_snapshot/`, so the first start doesn't depend on the often overloaded public Overpass servers. The population grid, geozones and weather are downloaded. The other services wait for the data and then start on their own. Later starts reuse the stored data and take a few seconds.
+The first start takes about 3 minutes: about 30 s to build the images, then under 3 minutes to load the data and simulate the baseline and example scenarios. On a new machine Docker first downloads about 1 GB of base images. The OSM data (boundaries, pharmacies, restaurants, buildings, road graph) comes from a snapshot committed in `backend/dronedash/ingest/osm_snapshot/`, so the first start doesn't depend on the often overloaded public Overpass servers. The population grid, geozones and weather are downloaded. The other services wait for the data and then start on their own. Later starts reuse the stored data and take a few seconds.
 
 The ingest refreshes the OSM data from Overpass once it is older than 30 days, and the Данни page shows its date. If a source is unavailable, the previous data stays in place, the source shows as "остарели" or "очаква се", and the ingest retries on its own.
 
