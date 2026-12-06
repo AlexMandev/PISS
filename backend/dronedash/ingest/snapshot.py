@@ -12,6 +12,7 @@ from importlib import resources
 from pathlib import Path
 
 from ..common import db
+from ..common.config import SOFIA_RELATION_ID
 from .sources import tracked
 
 log = logging.getLogger(__name__)
@@ -132,7 +133,7 @@ def export(target: Path) -> dict:
                     out.write(chunk)
     info = {
         "as_of": as_of,
-        "source": "OpenStreetMap via Overpass API, Sofia relation 1739543",
+        "source": f"OpenStreetMap via Overpass API, Sofia relation {SOFIA_RELATION_ID}",
         "licence": "ODbL 1.0",
         "attribution": "© OpenStreetMap contributors",
         "counts": counts,
