@@ -30,13 +30,11 @@ import {
   PopupBody,
   restaurantPopup,
 } from '../../map/popups';
+import { GEOZONE_SOURCE, OSM_SOURCE, POPULATION_SOURCE } from '../../map/sources';
 import { useAnimatedDrones, type DroneFeatureProps } from './useAnimatedDrones';
 
 const DRONE_POLL_MS = 5000;
 const LIVE_FILTER = { scenario_id: LIVE_SCENARIO_ID };
-const OSM_SOURCE = 'Данни: OpenStreetMap (ODbL)';
-const POPULATION_SOURCE = 'Население: © European Union, Eurostat, Census 2021';
-const GEOZONE_SOURCE = 'Геозони: ГД ГВА';
 
 type LayerKey = 'drones' | 'hubs' | 'lockers' | 'geozones' | 'pharmacies' | 'restaurants' | 'population';
 

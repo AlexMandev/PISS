@@ -78,7 +78,7 @@ export function ScenarioParamsFields({ idPrefix, value, errors, onChange, disabl
           ))}
         </select>
       </Field>
-      <Field id={id('seed')} label="Seed на генератора" error={errors.seed} hint="Еднакъв seed дава еднакви поръчки">
+      <Field id={id('seed')} label="Начално зърно на генератора" error={errors.seed} hint="Еднакво зърно дава еднакви поръчки">
         <input
           id={id('seed')}
           type="number"

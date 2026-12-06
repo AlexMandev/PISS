@@ -23,6 +23,10 @@ _cache: dict[tuple, list[dict]] = {}
 _cache_lock = threading.Lock()
 
 
+def _thousands(n: float) -> str:
+    return f"{round(n):,}".replace(",", " ")
+
+
 def _hub_in(h: dict, drones: int | None = None) -> dict:
     return {"code": h["code"], "name": h["name"], "drones": h["drones"] if drones is None else drones, "lon": h["lon"], "lat": h["lat"]}
 
@@ -208,15 +212,15 @@ def add_locker(scenario: dict, results: dict, net: dict) -> list[dict]:
             {
                 "id": f"add_locker:{scenario['id']}:{p.lon:.5f},{p.lat:.5f}",
                 "type": "add_locker",
-                "title": f"Поставете шкафче в {place} – +{int(round(p.gain_pop, -1)):,} жители".replace(",", " "),
+                "title": f"Поставете шкафче в {place} – +{_thousands(round(p.gain_pop, -1))} жители",
                 "text": f"Шкафче в ({p.lat:.5f}, {p.lon:.5f}) дава доставка до {COVERAGE_MINUTES:g} мин. "
-                        f"на още {int(round(p.gain_pop)):,} жители (очаквано време {p.minutes:.1f} мин.).".replace(",", " "),
+                        f"на още {_thousands(p.gain_pop)} жители (очаквано време {p.minutes:.1f} мин.).",
                 "kpi": "К2",
                 "effect": {
                     "before": before_pct,
                     "after": after_pct,
                     "unit": "%",
-                    "text": f"Жители с доставка до {COVERAGE_MINUTES:g} мин.: {before_pct:.1f}% → {after_pct:.1f}% (+{p.gain_pop:,.0f} души)".replace(",", " "),
+                    "text": f"Жители с доставка до {COVERAGE_MINUTES:g} мин.: {before_pct:.1f}% → {after_pct:.1f}% (+{_thousands(p.gain_pop)} души)",
                 },
                 "constraint": f"Извън геозони, поне 500 m от друго шкафче, обслужване в радиус {LOCKER_RADIUS_M:g} m, "
                               f"доставка до шкафчето за ≤ {COVERAGE_MINUTES:g} мин. при сегашното чакане в хъбовете",

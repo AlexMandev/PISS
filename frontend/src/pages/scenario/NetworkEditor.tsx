@@ -10,6 +10,7 @@ import { KeyLegend } from '../../map/Legend';
 import { isMarkerEvent, MapView, useMap } from '../../map/MapView';
 import { COLORS, COVERAGE_LAYERS, FLIGHT_LAYERS, GEOZONE_LAYERS } from '../../map/layerStyles';
 import { coveragePopup, flightPopup, geozonePopup } from '../../map/popups';
+import { GEOZONE_SOURCE } from '../../map/sources';
 import { MAX_DRONES, MIN_DRONES, type DraftAction, type DraftHub, type DraftLocker, type NetworkDraft, type SiteKind } from './networkDraft';
 
 type EditorMode = 'view' | SiteKind;
@@ -95,7 +96,14 @@ export function NetworkEditor({ draft, dispatch, editable, newHubDrones, coverag
       )}
       <div className="map-area map-area--editor">
         <MapView popupsEnabled={activeMode === 'view'} cursor={activeMode === 'view' ? undefined : 'crosshair'}>
-          <GeoJsonLayer id="geozones" data={geozones.data} layers={GEOZONE_LAYERS} visible={visible.geozones} popup={geozonePopup} />
+          <GeoJsonLayer
+            id="geozones"
+            data={geozones.data}
+            layers={GEOZONE_LAYERS}
+            visible={visible.geozones}
+            attribution={GEOZONE_SOURCE}
+            popup={geozonePopup}
+          />
           <GeoJsonLayer id="coverage" data={coverage} layers={COVERAGE_LAYERS} visible={visible.coverage && !!coverage} popup={coveragePopup} />
           <GeoJsonLayer id="flights" data={flights} layers={FLIGHT_LAYERS} visible={visible.flights && !!flights} popup={flightPopup} />
           {draft.lockers.map((locker) => (

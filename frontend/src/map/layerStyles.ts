@@ -34,11 +34,11 @@ export const POPULATION_STEPS: ColorStep[] = [
 
 export const OVERFLIGHT_STEPS: ColorStep[] = [
   { from: 0, color: '#fef9c3' },
-  { from: 5, color: '#fde68a' },
-  { from: 15, color: '#fbbf24' },
-  { from: 30, color: '#f97316' },
-  { from: 60, color: '#dc2626' },
-  { from: 120, color: '#7f1d1d' },
+  { from: 1, color: '#fde68a' },
+  { from: 2, color: '#fbbf24' },
+  { from: 5, color: '#f97316' },
+  { from: 10, color: '#dc2626' },
+  { from: 15, color: '#7f1d1d' },
 ];
 
 function stepColor(property: string, steps: ColorStep[]): ExpressionSpecification {
