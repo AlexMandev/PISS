@@ -3,7 +3,10 @@
 
 Usage: python3 build.py HW1   ->  reads HW1_<fns>.md, writes HW1_<fns>.pdf
 The intermediate HTML goes to build/ (git-ignored).
+Needs Google Chrome or Chromium; set CHROME=/path/to/binary if it isn't found.
 """
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +41,25 @@ tr { break-inside: avoid; }
 .refs li { text-align: left; font-size: 11pt; }
 """
 
+CHROME_NAMES = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome"]
+CHROME_PATHS = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+]
+
+
+def find_chrome():
+    if os.environ.get("CHROME"):
+        return os.environ["CHROME"]
+    for name in CHROME_NAMES:
+        if path := shutil.which(name):
+            return path
+    for path in CHROME_PATHS:
+        if Path(path).exists():
+            return path
+    sys.exit("Chrome/Chromium not found; set CHROME=/path/to/chrome")
+
 
 def main():
     if len(sys.argv) != 2:
@@ -56,7 +78,7 @@ def main():
         encoding="utf-8",
     )
     r = subprocess.run(
-        ["google-chrome", "--headless", "--disable-gpu", "--no-pdf-header-footer",
+        [find_chrome(), "--headless", "--disable-gpu", "--no-pdf-header-footer",
          f"--print-to-pdf={pdf_out}", html_out.as_uri()],
         capture_output=True, text=True,
     )

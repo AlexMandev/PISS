@@ -69,7 +69,7 @@ Every member must present their own part and understand the whole architecture.
 
 - Language: **Bulgarian**.
 - One file per team, PDF. Name it with all faculty numbers, e.g. `HW1_8MI0600344_5MI0600297_3MI0600294_5MI0600358.pdf`.
-- Assignment texts and templates for HW1/HW2: the user will provide them. Follow them when they arrive.
+- Assignment brief: `reference/project_requirements_from_lecturer.md` (7 required components, at least one OGC standard and three data sources, individual contributions, evaluation criteria). Follow it for every deliverable.
 
 ## Writing style
 
@@ -79,10 +79,21 @@ These rules carry over from UPR (`~/FMI/UPR/AGENTS.md`):
 - Keep the length close to what the assignment asks for.
 - **Difference from UPR:** concrete KPIs, target values, baselines and technical numbers are **required** here.
 
+## Repo layout
+
+- `HW1_<fns>.md`, `HW2_<fns>.md`: deliverable sources; the `.pdf` next to each is the built, submitted file.
+- `figures/`: SVG diagrams embedded in the deliverables.
+- `reference/`: course material (below).
+- `build.py`: Markdown → PDF (see Process).
+- `AGENTS.md` is a symlink to this file, for agents that read `AGENTS.md`.
+
 ## Reference files in this repo
 
-- `Urban_Digital_Twin_Software_Recommendations.pdf`: course handout listing recommended open-source tools per layer, with example stacks (e.g. SimPy, OSMnx, OR-Tools, pygeoapi, FROST, MapLibre). Use it to justify technology choices in HW2.
-- `Example Project of Another Team Last Year - BookMarks Manager.pdf`: last year's *final* documentation (not a digital twin). It is useful only for the structure of the final doc (Цел, Резюме, Функционални изисквания, UI, Архитектура, БД, Технологии, Стартиране, Тестване, Разпределение на работата, Речник). It does not show the HW formats.
+All in `reference/`. Each PDF has a Markdown version next to it; read the `.md`, and open the PDF only to check formatting or images.
+
+- `project_requirements_from_lecturer.md`: the official course brief (see Deliverables). Its suggested data sources are Sofiaplan, urbandata.sofia.bg, NSI, Open-Meteo, Copernicus, OSM and ExEA air quality; we use OSM and Open-Meteo from that list.
+- `Urban_Digital_Twin_Software_Recommendations.md`: course handout listing recommended open-source tools per layer, with links and example stacks (e.g. SimPy, OSMnx, OR-Tools, FROST, GeoServer, MapLibre). pygeoapi is **not** in it. Use it to justify technology choices.
+- `Example_Project_Last_Year_BookMarks_Manager.md`: last year's *final* documentation (not a digital twin, 27 pages). It is useful only for the structure of the final doc (Цел, Резюме, Функционални изисквания, UI, Архитектура, БД, Технологии, Стартиране, Тестване, Разпределение на работата, Речник). It does not show the HW formats. Its screenshots are replaced by placeholders.
 
 ## Homework status
 
@@ -105,7 +116,8 @@ These rules carry over from UPR (`~/FMI/UPR/AGENTS.md`):
 
 ## Process
 
-- Build: `python3 build.py HW1` → `HW1_<fns>.pdf` (Markdown → HTML in `build/` → headless Chrome, Times New Roman, 11pt, 1.8–2 cm margins). Check `pdffonts` (no NotoSans fallback: use `CO<sub>2</sub>`, not `CO₂`) and render pages with `pdftoppm` to inspect them.
+- Setup once: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Needs Google Chrome or Chromium (found automatically on macOS/Linux; otherwise set `CHROME=/path/to/chrome`) and Poppler for `pdffonts`/`pdftoppm` (`brew install poppler`).
+- Build: `.venv/bin/python build.py HW1` → `HW1_<fns>.pdf` (Markdown → HTML in `build/` → headless Chrome, Times New Roman, 11pt, 1.8–2 cm margins). Check `pdffonts` (no NotoSans fallback: use `CO<sub>2</sub>`, not `CO₂`) and render pages with `pdftoppm` to inspect them. Don't commit a rebuilt PDF unless its Markdown changed.
 
 - Missing info (assignment details, who owns which component): ask the user instead of guessing. List any assumptions in the final summary.
 - Keep a backup before rewriting a deliverable, in `backup/` (git-ignored).
