@@ -63,7 +63,7 @@ SOURCES = {
         ),
         Source(
             "open_meteo_archive",
-            "Open-Meteo – исторически данни за 2025 г. (ERA5)",
+            "Open-Meteo – исторически данни за 2025 г. (ECMWF IFS, ERA5, ERA5-Land)",
             "https://open-meteo.com/en/docs/historical-weather-api",
             "CC BY 4.0",
             "Weather data by Open-Meteo.com (ERA5, Copernicus)",
