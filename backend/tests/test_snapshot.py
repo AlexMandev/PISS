@@ -7,7 +7,10 @@ import pytest
 from dronedash.ingest import snapshot
 
 POINT = re.compile(r"^SRID=4326;POINT\(([\d.]+) ([\d.]+)\)$")
-MINIMUM_ROWS = {"boundary": 1, "districts": 24, "pharmacies": 400, "restaurants": 1500, "residential_areas": 500, "buildings": 100_000}
+MINIMUM_ROWS = {
+    "boundary": 1, "districts": 24, "pharmacies": 400, "restaurants": 1500, "residential_areas": 500, "buildings": 100_000,
+    "road_nodes": 10_000, "road_edges": 30_000,
+}
 csv.field_size_limit(64 * 1024 * 1024)
 
 
@@ -24,7 +27,7 @@ def test_snapshot_table_is_complete(table):
     assert len(rows) == snapshot.meta()["counts"][table.name] >= MINIMUM_ROWS[table.name]
 
 
-@pytest.mark.parametrize("table", ["pharmacies", "restaurants", "buildings"])
+@pytest.mark.parametrize("table", ["pharmacies", "restaurants", "buildings", "road_nodes"])
 def test_snapshot_points_lie_in_sofia(table):
     for row in read(table)[1]:
         lon, lat = map(float, POINT.match(row["geom"]).groups())

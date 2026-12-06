@@ -91,13 +91,16 @@ def bootstrap() -> list[str]:
     return failed
 
 
-def refresh_osm_if_due() -> None:
-    if is_fresh("osm", OSM_REFRESH_AFTER):
-        return
+def refresh_osm() -> None:
     osm.load_boundaries()
     osm.load_pois()
     osm.load_buildings()
     population.build_demand_cells()
+
+
+def refresh_if_due(key: str, refresh: Callable[[], None]) -> None:
+    if not is_fresh(key, OSM_REFRESH_AFTER):
+        refresh()
 
 
 def main() -> None:
@@ -116,11 +119,11 @@ def main() -> None:
     scheduler = BlockingScheduler(timezone="UTC")
     scheduler.add_job(weather.refresh_current, "interval", minutes=15, id="weather", max_instances=1, coalesce=True)
     scheduler.add_job(geozones.load_geozones, "interval", hours=24, id="geozones", max_instances=1, coalesce=True)
-    scheduler.add_job(
-        refresh_osm_if_due, "interval", days=1, id="osm", max_instances=1, coalesce=True,
-        next_run_time=datetime.now(timezone.utc) + timedelta(minutes=15),
-    )
-    scheduler.add_job(roads.load_roads, "interval", days=30, id="roads", max_instances=1, coalesce=True)
+    for key, refresh in (("osm", refresh_osm), ("osm_roads", roads.load_roads)):
+        scheduler.add_job(
+            refresh_if_due, "interval", args=(key, refresh), days=1, id=key, max_instances=1, coalesce=True,
+            next_run_time=datetime.now(timezone.utc) + timedelta(minutes=15),
+        )
     scheduler.add_job(bootstrap, "interval", minutes=10, id="bootstrap-retry", max_instances=1, coalesce=True)
     log.info("Ingestion scheduler started")
     while True:

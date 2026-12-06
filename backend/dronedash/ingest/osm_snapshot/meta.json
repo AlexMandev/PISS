@@ -1,5 +1,8 @@
 {
-  "as_of": "2026-12-06T18:23:40+00:00",
+  "as_of": {
+    "osm": "2026-12-06T18:23:40+00:00",
+    "osm_roads": "2026-12-06T18:34:19+00:00"
+  },
   "source": "OpenStreetMap via Overpass API, Sofia relation 1739543",
   "licence": "ODbL 1.0",
   "attribution": "© OpenStreetMap contributors",
@@ -9,6 +12,8 @@
     "pharmacies": 558,
     "restaurants": 2457,
     "residential_areas": 793,
-    "buildings": 132997
+    "buildings": 132997,
+    "road_nodes": 18846,
+    "road_edges": 47315
   }
 }
