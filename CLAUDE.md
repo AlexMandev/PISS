@@ -104,6 +104,7 @@ Built on branch `implementation` (06.12.2026) to follow HW2: same 5 layers, serv
   - `cd frontend && npm run build && npm run lint`
   - Full stack: `docker compose up -d --build`
 - After changing anything that affects simulation results, bump `MODEL_VERSION` in `sim/runner.py`. Stored results are then re-run on the next sim start.
+- OSM data (except roads) is loaded on the first start from the committed snapshot `ingest/osm_snapshot/`, because public Overpass servers are often overloaded. Overpass refreshes it once it is older than 30 days. Regenerate the snapshot with `python -m dronedash.ingest.snapshot` (see README).
 - **Calibration** (needed in D4.2; these are our assumptions, not sourced facts):
   - Demand is 400 orders/day normal, 500 peak, 200 night, sized to the 15-drone fleet.
   - Car courier = 8 min approach + 3 min pickup + drive on OSM roads × congestion (1.5 peak, 1.25 day, 1.0 night) + 4 min handover.

@@ -1,7 +1,7 @@
 import logging
 import time
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 from apscheduler.schedulers.blocking import BlockingScheduler
@@ -10,10 +10,12 @@ from ..common import db
 from ..common.frost import Frost
 from ..common.logs import setup_logging
 from ..network.seed import ensure_baseline
-from . import geozones, osm, population, roads, weather
+from . import geozones, osm, population, roads, snapshot, weather
 from .sources import is_fresh, register_sources
 
 log = logging.getLogger("dronedash.ingest")
+
+OSM_REFRESH_AFTER = timedelta(days=30)
 
 
 @dataclass
@@ -54,6 +56,11 @@ def _history_missing() -> bool:
 
 BOOTSTRAP = [
     Step("Текущи метеорологични условия (Open-Meteo)", weather.refresh_current, _weather_stale),
+    Step(
+        "OpenStreetMap от моментната снимка в хранилището",
+        snapshot.load,
+        lambda: snapshot.available() and _empty(*snapshot.TABLE_NAMES)(),
+    ),
     Step("Граници на София и районите (OSM)", osm.load_boundaries, _empty("districts")),
     Step("Геозони (WFS ГД ГВА)", geozones.load_geozones, _geozones_need_reload),
     Step("Аптеки и ресторанти (OSM)", osm.load_pois, _empty("pharmacies", "restaurants")),
@@ -84,7 +91,9 @@ def bootstrap() -> list[str]:
     return failed
 
 
-def refresh_osm() -> None:
+def refresh_osm_if_due() -> None:
+    if is_fresh("osm", OSM_REFRESH_AFTER):
+        return
     osm.load_boundaries()
     osm.load_pois()
     osm.load_buildings()
@@ -107,7 +116,10 @@ def main() -> None:
     scheduler = BlockingScheduler(timezone="UTC")
     scheduler.add_job(weather.refresh_current, "interval", minutes=15, id="weather", max_instances=1, coalesce=True)
     scheduler.add_job(geozones.load_geozones, "interval", hours=24, id="geozones", max_instances=1, coalesce=True)
-    scheduler.add_job(refresh_osm, "interval", days=30, id="osm", max_instances=1, coalesce=True)
+    scheduler.add_job(
+        refresh_osm_if_due, "interval", days=1, id="osm", max_instances=1, coalesce=True,
+        next_run_time=datetime.now(timezone.utc) + timedelta(minutes=15),
+    )
     scheduler.add_job(roads.load_roads, "interval", days=30, id="roads", max_instances=1, coalesce=True)
     scheduler.add_job(bootstrap, "interval", minutes=10, id="bootstrap-retry", max_instances=1, coalesce=True)
     log.info("Ingestion scheduler started")

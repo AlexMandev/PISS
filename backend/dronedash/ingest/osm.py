@@ -148,22 +148,38 @@ def _insert_pois(conn, elements: list[dict], table: str) -> int:
     return count
 
 
+def _district_buildings_query(district_osm_id: str) -> str:
+    return (
+        f'[out:json][timeout:300];rel({district_osm_id});map_to_area->.d;'
+        '(way["landuse"="residential"](area.d);rel["landuse"="residential"](area.d););out geom;'
+        'way["building"](area.d);convert b ::id=id(),::geom=center(geom()),building=t["building"];out geom;'
+    )
+
+
 def load_buildings() -> None:
+    """Loads building centroids and residential areas one district at a time.
+
+    A single query for the whole city is often refused by overloaded public Overpass servers,
+    while per-district queries finish in under a minute.
+    """
     with tracked("osm") as result:
-        areas = overpass(
-            f'[out:json][timeout:600];{AREA}(way["landuse"="residential"](area.sofia);'
-            f'rel["landuse"="residential"](area.sofia););out geom;'
-        )
-        buildings = overpass(
-            f'[out:json][timeout:900][maxsize:1073741824];{AREA}way["building"](area.sofia);'
-            'convert b ::id=id(),::geom=center(geom()),building=t["building"];out geom;',
-            timeout=1200,
-        )
+        districts = db.fetch_all("SELECT osm_id, name FROM districts ORDER BY osm_id")
+        if not districts:
+            raise RuntimeError("Няма заредени райони на София")
+        areas: dict[str, dict] = {}
+        buildings: dict[int, dict] = {}
+        for i, district in enumerate(districts, 1):
+            data = overpass(_district_buildings_query(district["osm_id"]))
+            for e in data["elements"]:
+                if e["type"] == "b":
+                    buildings[e["id"]] = e
+                else:
+                    areas[f"{e['type'][0]}{e['id']}"] = e
+            log.info("Buildings: %s done (%d/%d), %d so far", district["name"], i, len(districts), len(buildings))
         with db.connect() as conn:
             conn.execute("DELETE FROM residential_areas")
             n_areas = 0
-            for e in areas["elements"]:
-                osm_id = f"{e['type'][0]}{e['id']}"
+            for osm_id, e in areas.items():
                 geom = relation_polygon(e) if e["type"] == "relation" else way_polygon(e)
                 if geom is None:
                     report_issue(conn, "osm", osm_id, "Невалидна геометрия на жилищна зона", "пропусната")
@@ -176,7 +192,7 @@ def load_buildings() -> None:
             conn.execute("DELETE FROM buildings")
             n_buildings = 0
             with conn.cursor().copy("COPY buildings (osm_id, kind, residential, geom) FROM STDIN") as copy:
-                for e in buildings["elements"]:
+                for e in buildings.values():
                     geometry = e.get("geometry") or {}
                     coords = geometry.get("coordinates")
                     if not coords:

@@ -31,7 +31,7 @@ build-backend = "setuptools.build_meta"
 include = ["dronedash*"]
 
 [tool.setuptools.package-data]
-dronedash = ["common/*.sql", "network/*.geojson"]
+dronedash = ["common/*.sql", "network/*.geojson", "ingest/osm_snapshot/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

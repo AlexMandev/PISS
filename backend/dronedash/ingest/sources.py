@@ -91,7 +91,7 @@ def register_sources() -> None:
 def tracked(key: str):
     """Records the outcome of an ingestion job; on failure the previous data stays in place (НФИ5)."""
     db.execute("UPDATE data_sources SET last_attempt = now() WHERE key = %s", (key,))
-    result = {"records": None, "message": None}
+    result = {"records": None, "message": None, "as_of": None}
     try:
         yield result
     except Exception as exc:
@@ -108,11 +108,11 @@ def tracked(key: str):
         raise
     db.execute(
         """
-        UPDATE data_sources SET last_success = now(), status = 'ok', message = %s,
+        UPDATE data_sources SET last_success = COALESCE(%s, now()), status = 'ok', message = %s,
             records = COALESCE(%s, records)
         WHERE key = %s
         """,
-        (result["message"], result["records"], key),
+        (result["as_of"], result["message"], result["records"], key),
     )
 
 

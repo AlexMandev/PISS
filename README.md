@@ -29,7 +29,9 @@ docker compose up -d --build
 docker compose logs -f ingest   # first start: downloads and loads all data
 ```
 
-The first start takes about 20 minutes, most of it for the OSM buildings and the road graph. The other services wait for the data and then start on their own. Later starts reuse the stored data and take a few seconds.
+The first start takes about MINUTES minutes. The OSM data (boundaries, pharmacies, restaurants, buildings) comes from a snapshot committed in `backend/dronedash/ingest/osm_snapshot/`, so the first start doesn't depend on the often overloaded public Overpass servers. The road graph, population grid, geozones and weather are downloaded. The other services wait for the data and then start on their own. Later starts reuse the stored data and take a few seconds.
+
+The ingest refreshes the OSM data from Overpass once it is older than 30 days, and the Данни page shows its date. If a source is unavailable, the previous data stays in place, the source shows as "остарели" or "очаква се", and the ingest retries on its own.
 
 | URL | What |
 |---|---|
@@ -72,9 +74,11 @@ To run a backend service outside Docker, start the stack, stop that service (`do
 
 Model constants (drone, car courier, demand, limits) are in `backend/dronedash/common/config.py`. After changing anything that affects results, bump `MODEL_VERSION` in `backend/dronedash/sim/runner.py`; the simulator then re-runs every stored scenario on its next start.
 
+To update the OSM snapshot, let the ingest load fresh data from Overpass (the Данни page shows the date), then run `.venv/bin/python -m dronedash.ingest.snapshot` from `backend/` with the stack running, and commit `backend/dronedash/ingest/osm_snapshot/`.
+
 ## Data sources
 
-OpenStreetMap (ODbL), Open-Meteo (CC BY 4.0), ГД ГВА UAS geozones (official WFS, mirror [MartinovEm/drone-zones-bg](https://github.com/MartinovEm/drone-zones-bg)), Eurostat Census 2021 1 km grid. Licences, refresh times and data-quality issues are listed on the „Данни“ page.
+OpenStreetMap (ODbL), Open-Meteo (CC BY 4.0), ГД ГВА UAS geozones (official WFS, mirror [MartinovEm/drone-zones-bg](https://github.com/MartinovEm/drone-zones-bg)), Eurostat Census 2021 1 km grid. The OSM snapshot in `backend/dronedash/ingest/osm_snapshot/` is © OpenStreetMap contributors, available under the ODbL. Licences, refresh times and data-quality issues are listed on the „Данни“ page.
 
 ## Building a PDF
 

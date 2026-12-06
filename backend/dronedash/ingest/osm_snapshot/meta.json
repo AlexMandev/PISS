@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-06T18:23:40+00:00",
+  "source": "OpenStreetMap via Overpass API, Sofia relation 1739543",
+  "licence": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "counts": {
+    "boundary": 1,
+    "districts": 24,
+    "pharmacies": 558,
+    "restaurants": 2457,
+    "residential_areas": 793,
+    "buildings": 132997
+  }
+}
