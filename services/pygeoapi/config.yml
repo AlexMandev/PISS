@@ -1,0 +1,222 @@
+server:
+    bind:
+        host: 0.0.0.0
+        port: 80
+    url: ${PYGEOAPI_SERVER_URL}
+    mimetype: application/json; charset=UTF-8
+    encoding: utf-8
+    gzip: false
+    language: bg-BG
+    cors: true
+    pretty_print: false
+    limits:
+        default_items: 100
+        max_items: 10000
+    map:
+        url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+        attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+
+logging:
+    level: ERROR
+
+metadata:
+    identification:
+        title: DroneDash – цифров двойник на мрежата за доставки с дронове в София
+        description: OGC API – Features за хъбове, шкафчета, геозони, аптеки, ресторанти, население и райони
+        keywords:
+            - цифров двойник
+            - дронове
+            - София
+        keywords_type: theme
+        terms_of_service: https://opendatacommons.org/licenses/odbl/
+        url: https://github.com/AlexMandev/PISS
+    license:
+        name: ODbL 1.0 (OpenStreetMap), © European Union (Eurostat), ГД ГВА
+        url: https://opendatacommons.org/licenses/odbl/
+    provider:
+        name: Екип DroneDash, ФМИ, СУ
+        url: https://github.com/AlexMandev/PISS
+    contact:
+        name: Екип DroneDash
+        position: Студентски проект
+        address: бул. Джеймс Баучер 5
+        city: София
+        stateorprovince: София-град
+        postalcode: "1164"
+        country: България
+        phone: "-"
+        fax: "-"
+        email: dronedash@example.org
+        url: https://github.com/AlexMandev/PISS
+        hours: "-"
+        instructions: "-"
+        role: pointOfContact
+
+resources:
+    hubs:
+        type: collection
+        title: Хъбове
+        description: Хъбове на DroneDash по сценарии (scenario_id = 1 е базовият сценарий и живата мрежа).
+        keywords: [хъбове, дронове]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: hubs
+              geom_field: geom
+
+    lockers:
+        type: collection
+        title: Шкафчета
+        description: Шкафчета за получаване на пратки по сценарии.
+        keywords: [шкафчета, доставки]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: lockers
+              geom_field: geom
+
+    geozones:
+        type: collection
+        title: Геозони за БЛС
+        description: Географски зони на ГД ГВА около София (ED-269), с флаг дали забраняват полетите на DroneDash.
+        keywords: [геозони, UAS, ED-269]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: geozones
+              geom_field: geom
+
+    pharmacies:
+        type: collection
+        title: Аптеки
+        description: Аптеки в Столична община от OpenStreetMap (© OpenStreetMap contributors, ODbL).
+        keywords: [аптеки, OpenStreetMap]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: pharmacies
+              geom_field: geom
+
+    restaurants:
+        type: collection
+        title: Ресторанти
+        description: Ресторанти и заведения за бързо хранене от OpenStreetMap (© OpenStreetMap contributors, ODbL).
+        keywords: [ресторанти, OpenStreetMap]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: restaurants
+              geom_field: geom
+
+    population:
+        type: collection
+        title: Население (1 km)
+        description: Население по клетки 1 km, преброяване 2021 (© European Union, Eurostat).
+        keywords: [население, Евростат]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: population
+              geom_field: geom
+
+    districts:
+        type: collection
+        title: Райони на София
+        description: Административни райони на Столична община от OpenStreetMap, с население от мрежата на Евростат.
+        keywords: [райони]
+        links: []
+        extents:
+            spatial:
+                bbox: [22.9, 42.4, 23.7, 42.95]
+                crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+        providers:
+            - type: feature
+              name: PostgreSQL
+              data:
+                  host: ${POSTGRES_HOST}
+                  port: 5432
+                  dbname: ${POSTGRES_DB}
+                  user: ${POSTGRES_USER}
+                  password: ${POSTGRES_PASSWORD}
+                  search_path: [public]
+              id_field: id
+              table: districts
+              geom_field: geom
