@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" font-family="Times New Roman, serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .band { fill: #f4f4f4; }
+      .lbl { font-weight: bold; font-size: 13px; }
+      .box { fill: #fff; stroke: #333; stroke-width: 1.2; }
+      .ext { fill: #e8eef6; stroke: #333; stroke-width: 1.2; }
+      .ogc { fill: #eaf4e6; stroke: #333; stroke-width: 1.2; }
+      .t { text-anchor: middle; }
+      .b { font-weight: bold; }
+      .ar { stroke: #333; stroke-width: 1.3; fill: none; marker-end: url(#a); }
+      .ar2 { stroke: #333; stroke-width: 1.3; fill: none; marker-end: url(#a); marker-start: url(#a); }
+      .note { font-size: 13px; font-style: italic; }
+      .svc { font-family: Courier New, monospace; font-size: 13px; fill: #333; text-anchor: end; }
+    </style>
+  </defs>
+  <rect class="band" x="5" y="5" width="990" height="88"/>
+  <rect class="band" x="5" y="113" width="990" height="65"/>
+  <rect class="band" x="5" y="198" width="990" height="108"/>
+  <rect class="band" x="5" y="326" width="990" height="112"/>
+  <rect class="band" x="5" y="458" width="990" height="134"/>
+  <text class="lbl" x="12" y="44">Външни</text><text class="lbl" x="12" y="61">източници</text>
+  <text class="lbl" x="12" y="142">Събиране и</text><text class="lbl" x="12" y="159">интеграция</text>
+  <text class="lbl" x="12" y="234">Съхранение и</text><text class="lbl" x="12" y="251">цифрово</text><text class="lbl" x="12" y="268">представяне</text>
+  <text class="lbl" x="12" y="365">Симулация,</text><text class="lbl" x="12" y="382">сценарии и</text><text class="lbl" x="12" y="399">препоръки</text>
+  <text class="lbl" x="12" y="518">Потребителски</text><text class="lbl" x="12" y="535">интерфейс</text>
+
+  <rect class="ext" x="150" y="15" width="195" height="68"/>
+  <text class="t b" x="247" y="36">OpenStreetMap</text>
+  <text class="t" x="247" y="54">Overpass API, OSMnx;</text>
+  <text class="t" x="247" y="71">снимка в хранилището (ODbL)</text>
+  <rect class="ext" x="360" y="15" width="195" height="68"/>
+  <text class="t b" x="457" y="36">Open-Meteo API</text>
+  <text class="t" x="457" y="54">текущи условия и прогноза;</text>
+  <text class="t" x="457" y="71">почасов архив за 2025 г.</text>
+  <rect class="ext" x="570" y="15" width="195" height="68"/>
+  <text class="t b" x="667" y="36">ГД ГВА – геозони</text>
+  <text class="t" x="667" y="54">WFS 2.0.0 (OGC), ED-269;</text>
+  <text class="t" x="667" y="71">огледало при отказ</text>
+  <rect class="ext" x="780" y="15" width="200" height="68"/>
+  <text class="t b" x="880" y="36">Евростат – население</text>
+  <text class="t" x="880" y="54">решетка 1 km, 2021 г.;</text>
+  <text class="t" x="880" y="71">зарежда се еднократно</text>
+
+  <rect class="box" x="150" y="119" width="830" height="53"/>
+  <text class="t" x="555" y="141"><tspan class="b">Модул за събиране на данни</tspan> (Python, APScheduler)</text>
+  <text class="t" x="555" y="161">изтегляне, проверка на качеството, привеждане към EPSG:4326, статус на източниците</text>
+  <text class="svc" x="974" y="133">ingest</text>
+
+  <rect class="ogc" x="150" y="210" width="240" height="84"/>
+  <text class="t b" x="270" y="232">FROST-Server</text>
+  <text class="t" x="270" y="250">OGC SensorThings API:</text>
+  <text class="t" x="270" y="267">телеметрия на дроновете,</text>
+  <text class="t" x="270" y="284">метеорологични наблюдения</text>
+  <text class="svc" x="384" y="223">frost</text>
+  <rect class="box" x="420" y="210" width="560" height="84"/>
+  <text class="t b" x="700" y="234">PostgreSQL + PostGIS</text>
+  <text class="t" x="700" y="254">база dronedash: хъбове, шкафчета, дронове, поръчки, геозони, сгради,</text>
+  <text class="t" x="700" y="272">пътна мрежа, население, сценарии, резултати, качество на данните;</text>
+  <text class="t" x="700" y="289">база sensorthings за FROST-Server</text>
+  <text class="svc" x="974" y="223">db</text>
+
+  <rect class="box" x="150" y="341" width="225" height="84"/>
+  <text class="t b" x="262" y="363">Симулатор (SimPy)</text>
+  <text class="t" x="262" y="381">поръчки, полети около</text>
+  <text class="t" x="262" y="398">геозоните, К1–К6;</text>
+  <text class="t" x="262" y="415">реално време и ускорено</text>
+  <text class="svc" x="369" y="354">sim</text>
+  <rect class="box" x="415" y="341" width="290" height="84"/>
+  <text class="t b" x="555" y="363">Услуга за сценарии (FastAPI)</text>
+  <text class="t" x="555" y="381">REST API: сценарии, сравнение с базовия,</text>
+  <text class="t" x="555" y="398">правила за препоръки, оптимизация</text>
+  <text class="t" x="555" y="415">на шкафчетата, справка за общината</text>
+  <text class="svc" x="699" y="354">api</text>
+  <rect class="ogc" x="725" y="341" width="255" height="84"/>
+  <text class="t b" x="852" y="363">pygeoapi</text>
+  <text class="t" x="852" y="381">OGC API – Features, 7 колекции:</text>
+  <text class="t" x="852" y="398">хъбове, шкафчета, геозони, аптеки,</text>
+  <text class="t" x="852" y="415">ресторанти, население, райони</text>
+  <text class="svc" x="974" y="354">pygeoapi</text>
+
+  <rect class="box" x="150" y="470" width="830" height="40"/>
+  <text class="t" x="555" y="495"><tspan class="b">nginx</tspan> – обща входна точка (порт 8080): React приложение; /api → api, /ogc → pygeoapi, /FROST-Server → frost</text>
+  <text class="svc" x="974" y="483">web</text>
+  <rect class="box" x="150" y="534" width="620" height="48"/>
+  <text class="t b" x="460" y="553">Уеб приложение в браузъра (React + TypeScript, MapLibre GL JS, ECharts)</text>
+  <text class="t" x="460" y="572">карта; наблюдение на флота, сценарии, сравнение, препоръки, справка, данни</text>
+  <rect class="ext" x="800" y="534" width="180" height="48"/>
+  <text class="t b" x="890" y="553">OpenFreeMap</text>
+  <text class="t" x="890" y="572">подложка на картата</text>
+  <line class="ar" x1="800" y1="558" x2="772" y2="558"/>
+
+  <line class="ar" x1="247" y1="83" x2="247" y2="117"/>
+  <line class="ar" x1="457" y1="83" x2="457" y2="117"/>
+  <line class="ar" x1="667" y1="83" x2="667" y2="117"/>
+  <line class="ar" x1="880" y1="83" x2="880" y2="117"/>
+  <line class="ar" x1="270" y1="172" x2="270" y2="208"/>
+  <text class="note" x="278" y="194">метеорологични данни (HTTP)</text>
+  <line class="ar" x1="700" y1="172" x2="700" y2="208"/>
+  <text class="note" x="708" y="194">OSM, геозони, население (SQL)</text>
+
+  <line class="ar2" x1="270" y1="339" x2="270" y2="296"/>
+  <text class="note" x="188" y="322">телеметрия</text>
+  <text class="note" x="278" y="315">метеорологични</text><text class="note" x="278" y="329">условия</text>
+  <line class="ar2" x1="445" y1="296" x2="360" y2="339"/>
+  <text class="note" x="457" y="311">SQL</text>
+  <line class="ar" x1="383" y1="296" x2="470" y2="339"/>
+  <text class="note" x="482" y="335">метеорологични условия</text>
+  <line class="ar2" x1="665" y1="296" x2="665" y2="339"/>
+  <text class="note" x="673" y="322">SQL</text>
+  <line class="ar" x1="852" y1="296" x2="852" y2="339"/>
+  <text class="note" x="860" y="322">SQL</text>
+  <line class="ar2" x1="377" y1="383" x2="413" y2="383"/>
+  <text class="note" x="381" y="374">HTTP</text>
+
+  <line class="ar2" x1="555" y1="427" x2="555" y2="468"/>
+  <line class="ar" x1="852" y1="427" x2="852" y2="468"/>
+  <path class="ar" d="M150,252 L138,252 L138,490 L148,490"/>
+  <text class="note" x="131" y="445" transform="rotate(-90 131 445)">SensorThings</text>
+  <line class="ar2" x1="555" y1="512" x2="555" y2="532"/>
+  <text class="note" x="563" y="526">HTTP: JSON, GeoJSON</text>
+
+  <rect class="ext" x="150" y="603" width="18" height="12"/><text x="175" y="614" font-size="13">външен източник</text>
+  <rect class="ogc" x="300" y="603" width="18" height="12"/><text x="325" y="614" font-size="13">услуга по OGC стандарт</text>
+  <rect class="box" x="490" y="603" width="18" height="12"/><text x="515" y="614" font-size="13">компонент на системата</text>
+  <text class="svc" x="680" y="614" style="text-anchor:start">sim</text><text x="712" y="614" font-size="13">име на услугата в Docker Compose</text>
+</svg>
