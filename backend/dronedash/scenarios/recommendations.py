@@ -282,7 +282,7 @@ def wind_limit(scenario: dict, results: dict) -> list[dict]:
             "constraint": f"Отменените полети да са под {K4_TARGET_PCT:g}% за 2025 г. (цел на К4); лимит на валежите {params['rain_limit_mmh']:g} mm/h",
             "rule": "R4: най-ниският лимит на поривите (стъпка 0,5 m/s), при който отменените полети за 2025 г. са под 10%",
             "evidence": {
-                "source": "Open-Meteo ERA5, часови данни за 2025 г. в SensorThings",
+                "source": "Open-Meteo, почасови исторически данни за 2025 г. в SensorThings",
                 "hours": len(history.index),
                 "demand_level": params["demand_level"],
                 "current_limit_ms": current,

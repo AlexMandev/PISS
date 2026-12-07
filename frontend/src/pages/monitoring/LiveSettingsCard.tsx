@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { getLiveNetwork, updateLiveSettings } from '../../api/rest';
 import type { LiveSettings } from '../../api/types';
 import { Field } from '../../components/ScenarioParamsFields';
+import { PARAM_LIMITS } from '../../components/scenarioForm';
 import { Card, ErrorNote, Loader, Note } from '../../components/ui';
 import { useAction } from '../../hooks/useAction';
 import { useAsync } from '../../hooks/usePolling';
@@ -48,8 +49,15 @@ function SettingsForm({ initial, onSaved }: SettingsFormProps) {
 
   const windValue = Number(wind.replace(',', '.'));
   const rainValue = Number(rain.replace(',', '.'));
-  const windError = wind.trim() === '' || !(windValue >= 1 && windValue <= 30) ? 'Допустимо: от 1 до 30 м/с.' : undefined;
-  const rainError = rain.trim() === '' || !(rainValue >= 0 && rainValue <= 50) ? 'Допустимо: от 0 до 50 мм/ч.' : undefined;
+  const { windLimit: windRange, rainLimit: rainRange } = PARAM_LIMITS;
+  const windError =
+    wind.trim() === '' || !(windValue >= windRange.min && windValue <= windRange.max)
+      ? `Допустимо: от ${windRange.min} до ${windRange.max} м/с.`
+      : undefined;
+  const rainError =
+    rain.trim() === '' || !(rainValue >= rainRange.min && rainValue <= rainRange.max)
+      ? `Допустимо: от ${rainRange.min} до ${rainRange.max} мм/ч.`
+      : undefined;
   const changed = windValue !== initial.wind_limit_ms || rainValue !== initial.rain_limit_mmh;
 
   const submit = async (event: FormEvent) => {
@@ -68,8 +76,8 @@ function SettingsForm({ initial, onSaved }: SettingsFormProps) {
           <input
             id="live-wind"
             type="number"
-            min={1}
-            max={30}
+            min={windRange.min}
+            max={windRange.max}
             step={0.5}
             value={wind}
             onChange={(event) => {
@@ -82,8 +90,8 @@ function SettingsForm({ initial, onSaved }: SettingsFormProps) {
           <input
             id="live-rain"
             type="number"
-            min={0}
-            max={50}
+            min={rainRange.min}
+            max={rainRange.max}
             step={0.5}
             value={rain}
             onChange={(event) => {

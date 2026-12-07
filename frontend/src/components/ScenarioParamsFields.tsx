@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { DemandLevel } from '../api/types';
 import { DEMAND_LEVEL } from '../lib/labels';
 import { HistoricalDayPicker } from './HistoricalDayPicker';
-import type { ScenarioFormErrors, ScenarioFormValue } from './scenarioForm';
+import { PARAM_LIMITS, type ScenarioFormErrors, type ScenarioFormValue } from './scenarioForm';
 
 interface ScenarioParamsFieldsProps {
   idPrefix: string;
@@ -31,8 +31,8 @@ export function ScenarioParamsFields({ idPrefix, value, errors, onChange, disabl
         <input
           id={id('drones')}
           type="number"
-          min={1}
-          max={50}
+          min={PARAM_LIMITS.dronesPerHub.min}
+          max={PARAM_LIMITS.dronesPerHub.max}
           step={1}
           placeholder="по хъбове"
           value={value.dronesPerHub}
@@ -44,8 +44,8 @@ export function ScenarioParamsFields({ idPrefix, value, errors, onChange, disabl
         <input
           id={id('wind')}
           type="number"
-          min={1}
-          max={30}
+          min={PARAM_LIMITS.windLimit.min}
+          max={PARAM_LIMITS.windLimit.max}
           step={0.5}
           value={value.windLimit}
           disabled={disabled}
@@ -56,8 +56,8 @@ export function ScenarioParamsFields({ idPrefix, value, errors, onChange, disabl
         <input
           id={id('rain')}
           type="number"
-          min={0}
-          max={50}
+          min={PARAM_LIMITS.rainLimit.min}
+          max={PARAM_LIMITS.rainLimit.max}
           step={0.5}
           value={value.rainLimit}
           disabled={disabled}

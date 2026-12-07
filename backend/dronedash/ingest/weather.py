@@ -34,7 +34,7 @@ def ensure_weather_thing(frost: Frost) -> WeatherStreams:
         {"type": "weather", "source": "Open-Meteo", "licence": "CC BY 4.0"},
         SOFIA_CENTER,
     )
-    sensor = frost.ensure_sensor(SENSOR, "Open-Meteo Forecast и Historical Weather (ERA5) API")
+    sensor = frost.ensure_sensor(SENSOR, "Open-Meteo Forecast и Historical Weather API")
     existing = frost.datastreams(thing)
     for key, (variable, label, unit) in VARIABLES.items():
         prop = frost.ensure_property(label, f"https://open-meteo.com/en/docs#hourly={variable}", label)
@@ -43,7 +43,7 @@ def ensure_weather_thing(frost: Frost) -> WeatherStreams:
         history = f"{key}_{HISTORY_YEAR}"
         if key in HISTORY_VARIABLES and history not in existing:
             existing[history] = frost.ensure_datastream(
-                thing, history, f"{label}, почасови стойности за {HISTORY_YEAR} (ERA5)", unit, MEASUREMENT, sensor, prop,
+                thing, history, f"{label}, почасови стойности за {HISTORY_YEAR} (исторически архив на Open-Meteo)", unit, MEASUREMENT, sensor, prop,
                 {"year": HISTORY_YEAR},
             )
     if "forecast" not in existing:
