@@ -1,0 +1,49 @@
+[project]
+name = "dronedash"
+version = "1.0.0"
+description = "Цифров двойник на мрежата за доставки с дронове в София (DroneDash)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "apscheduler>=3.10,<4",
+    "fastapi>=0.115",
+    "geopandas>=1.0",
+    "httpx>=0.27",
+    "networkx>=3.3",
+    "numpy>=1.26",
+    "osmnx>=2.0",
+    "pandas>=2.2",
+    "psycopg[binary,pool]>=3.2",
+    "pyproj>=3.6",
+    "scipy>=1.13",
+    "shapely>=2.0",
+    "simpy>=4.1",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["dronedash*"]
+
+[tool.setuptools.package-data]
+dronedash = ["common/*.sql", "network/*.geojson", "ingest/osm_snapshot/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F", "E9", "I", "B"]
+ignore = ["B008", "B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dronedash"]
+known-local-folder = ["conftest"]

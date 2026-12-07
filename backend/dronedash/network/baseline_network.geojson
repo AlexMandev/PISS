@@ -1,0 +1,535 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.302344,
+     42.724918
+    ]
+   },
+   "properties": {
+    "kind": "hub",
+    "code": "H1",
+    "name": "Хъб Надежда",
+    "drones": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.254314,
+     42.717004
+    ]
+   },
+   "properties": {
+    "kind": "hub",
+    "code": "H2",
+    "name": "Хъб Люлин",
+    "drones": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.357064,
+     42.688295
+    ]
+   },
+   "properties": {
+    "kind": "hub",
+    "code": "H3",
+    "name": "Хъб Слатина",
+    "drones": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.289162,
+     42.67448
+    ]
+   },
+   "properties": {
+    "kind": "hub",
+    "code": "H4",
+    "name": "Хъб Красно село",
+    "drones": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.375451,
+     42.648183
+    ]
+   },
+   "properties": {
+    "kind": "hub",
+    "code": "H5",
+    "name": "Хъб Младост",
+    "drones": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.291486,
+     42.673789
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L01",
+    "name": "Шкафче Красно село 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.301507,
+     42.729102
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L02",
+    "name": "Шкафче Надежда 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.249776,
+     42.719485
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L03",
+    "name": "Шкафче Люлин 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.376402,
+     42.644253
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L04",
+    "name": "Шкафче Младост 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.306316,
+     42.706542
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L05",
+    "name": "Шкафче Сердика 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.358819,
+     42.686792
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L06",
+    "name": "Шкафче Слатина 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.282663,
+     42.700533
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L07",
+    "name": "Шкафче Красна поляна 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.320745,
+     42.693669
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L08",
+    "name": "Шкафче Средец 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.269826,
+     42.720497
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L09",
+    "name": "Шкафче Люлин 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.324345,
+     42.676748
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L10",
+    "name": "Шкафче Лозенец 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.277065,
+     42.664732
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L11",
+    "name": "Шкафче Витоша 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.369608,
+     42.657948
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L12",
+    "name": "Шкафче Младост 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.354392,
+     42.66728
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L13",
+    "name": "Шкафче Изгрев 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.340759,
+     42.650818
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L14",
+    "name": "Шкафче Студентски 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.390446,
+     42.662484
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L15",
+    "name": "Шкафче Искър 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.260221,
+     42.688879
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L16",
+    "name": "Шкафче Овча купел 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.2991,
+     42.663647
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L17",
+    "name": "Шкафче Триадица 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.297897,
+     42.691212
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L18",
+    "name": "Шкафче Възраждане 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.405252,
+     42.651373
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L19",
+    "name": "Шкафче Искър 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.339984,
+     42.691119
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L20",
+    "name": "Шкафче Средец 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.378389,
+     42.631197
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L21",
+    "name": "Шкафче Младост 3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.272224,
+     42.742104
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L22",
+    "name": "Шкафче Връбница 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.378054,
+     42.684234
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L23",
+    "name": "Шкафче Слатина 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.258631,
+     42.670819
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L24",
+    "name": "Шкафче Овча купел 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.287472,
+     42.71086
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L25",
+    "name": "Шкафче Илинден 1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.238985,
+     42.682542
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L26",
+    "name": "Шкафче Овча купел 3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.328367,
+     42.70545
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L27",
+    "name": "Шкафче Сердика 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.287469,
+     42.732784
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L28",
+    "name": "Шкафче Връбница 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.307515,
+     42.678977
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L29",
+    "name": "Шкафче Триадица 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.312721,
+     42.65819
+    ]
+   },
+   "properties": {
+    "kind": "locker",
+    "code": "L30",
+    "name": "Шкафче Триадица 3"
+   }
+  }
+ ]
+}
